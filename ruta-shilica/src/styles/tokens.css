@@ -1,0 +1,66 @@
+/*
+ * Tokens de diseño · Ruta Shilica
+ * Fuente de verdad: Plan maestro v2.0, capítulo 05 (Sistema de diseño).
+ * Los tokens viven en @theme para que Tailwind v4 genere utilidades
+ * (bg-primary, text-ink, font-display, rounded-card…) que apuntan a
+ * variables CSS, de modo que los temas estacionales puedan
+ * sobrescribirlas en tiempo de ejecución sin recompilar.
+ */
+
+@theme {
+  /* --- Paleta base --- */
+  --color-eden: #174a80; /* Azul Edén · marca, navegación, CTA */
+  --color-eden-deep: #0e2f55; /* Azul de noche andina · fondos profundos */
+  --color-cielo: #79bce2; /* Cielo shilico · fondos de cielo, mapa */
+  --color-toquilla: #f7f3e9; /* Blanco toquilla · texto y acentos claros sobre superficies oscuras */
+  --color-crema: #fbf8f0; /* Papel cálido · superficies editoriales */
+  --color-paja: #cbb68b; /* Paja natural · patrones y bordes */
+  --color-campina: #3d6548; /* Verde campiña · naturaleza */
+  --color-teja: #a65336; /* Teja andina · patrimonio */
+  --color-chocolate: #513025; /* Chocolate · sabores, comercio */
+  --color-oro: #d6ad54; /* Oro del Carmen · acentos, festividades */
+  --color-ink: #242925; /* Texto principal (12.8:1 sobre #E2F0FB) */
+
+  /* --- Identidad editorial, logotipo y superficies oscuras --- */
+  --color-brand-ink: #073b60;
+  --color-brand-blue: #082e48;
+  --color-brand-night: #081f2d;
+  --color-brand-veil: #061d2c;
+  --color-brand-ivory: #fff7e7;
+  --color-brand-mist: #d6e4e7;
+  --color-brand-gold: #edc477;
+  --color-brand-gold-light: #ffdc99;
+
+  /* --- Tokens semánticos (los temas los sobrescriben) --- */
+  --color-primary: #174a80;
+  --color-primary-ink: #f7f3e9; /* texto sobre primary (8.4:1) */
+  --color-accent: #a65336; /* SOLO decorativo: nunca texto pequeño */
+  --color-on-accent: #ffffff; /* texto sobre accent */
+  --color-bg: #e2f0fb; /* Fondo editorial · celeste del cielo del Edén */
+  --color-surface: #fbfdff; /* Superficie fría, como nube */
+  --color-line: #cfe0ee;
+  --color-muted: #4c6172; /* 5.5:1 sobre #E2F0FB · 5.4:1 sobre el cielo más saturado (#D9EDFB) */
+
+  /* --- Tipografía --- */
+  --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* --- Espaciado base (escala 4/8/12/16/24/32/48/64) --- */
+  --spacing: 0.25rem;
+
+  /* --- Radios --- */
+  --radius-card: 20px;
+  --radius-sheet: 26px;
+  --radius-field: 12px;
+  --radius-pill: 999px;
+
+  /* --- Movimiento --- */
+  --ease-out-soft: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 150ms;
+  --duration-panel: 260ms;
+
+  /* --- Sombras (cálidas, nunca dramáticas) --- */
+  --shadow-card: 0 1px 1px rgb(42 36 24 / 0.04), 0 14px 34px -20px rgb(42 36 24 / 0.28);
+  --shadow-raised: 0 2px 4px rgb(42 36 24 / 0.06), 0 26px 54px -24px rgb(42 36 24 / 0.34);
+  --shadow-paper: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 18px 40px -28px rgb(42 36 24 / 0.4);
+}

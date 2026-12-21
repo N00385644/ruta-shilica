@@ -1,0 +1,14 @@
+# Local diagnostics and browser automation artifacts
+*.log
+.playwright-mcp/
+
+# Application build and test outputs
+ruta-shilica/node_modules/
+ruta-shilica/dist/
+ruta-shilica/test-results/
+ruta-shilica/playwright-report/
+ruta-shilica/coverage/
+
+# Local environment variables (keep the documented template)
+ruta-shilica/.env*
+!ruta-shilica/.env.example

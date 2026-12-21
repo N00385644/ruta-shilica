@@ -1,0 +1,411 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './themes.css';
+@import './home.css';
+@import './home-renovacion.css';
+@import './mirador.css';
+@import './coplero.css';
+@import './sky.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    /* Cielo de respaldo: visible antes de montar la capa decorativa. */
+    background-color: var(--color-bg);
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    /* El fondo real lo pinta <SkyBackdrop />; el body queda transparente
+       para que el cielo y la pintura se vean detrás del contenido. */
+    background-color: transparent;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.55;
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Grano de papel: da textura editorial sin imágenes externas. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--color-primary);
+    text-wrap: balance;
+    font-variation-settings: 'SOFT' 40, 'WONK' 1;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-underline-offset: 3px;
+  }
+
+  /* Foco visible y consistente con contraste >= 3:1 en fondos claros y oscuros. */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-primary));
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .rs-home-hero,
+  .rs-atlas,
+  .rs-home-calendar,
+  .rs-coplero-form-panel,
+  footer,
+  .bg-brand-blue,
+  .bg-brand-night {
+    --focus-ring: var(--color-brand-gold);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  ::selection {
+    background-color: var(--color-oro);
+    color: #242925;
+  }
+
+  /* Respeta la preferencia del sistema: sin movimiento ni transiciones. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Alto contraste forzado por el sistema operativo. */
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 3px solid CanvasText;
+    }
+
+    .rs-card,
+    .rs-badge {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+@layer components {
+  .rs-container {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .rs-container {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Contenedor estrecho para lectura editorial. */
+  .rs-measure {
+    max-width: 62ch;
+  }
+
+  .rs-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .rs-eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.55;
+  }
+
+  /* Titular editorial: gran tamaño, contraste fuerte, interlínea cerrada. */
+  .rs-display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(3rem, 8.2vw, 6.4rem);
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    color: var(--color-primary);
+    text-wrap: balance;
+    font-variation-settings: 'SOFT' 40, 'WONK' 1;
+  }
+
+  .rs-serif-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-variation-settings: 'SOFT' 100, 'WONK' 1;
+  }
+
+  .rs-rule {
+    height: 1px;
+    width: 100%;
+    background-color: var(--color-line);
+  }
+
+  .rs-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Enlace con subrayado que aparece al interactuar. */
+  .rs-link {
+    color: var(--color-primary);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .rs-link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* Pista horizontal con scroll táctil, sin barra visible. */
+  .rs-scroll-x {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-paja) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rs-art {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--color-toquilla);
+  }
+
+  .rs-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rs-dropcap::first-letter {
+    font-family: var(--font-display);
+    float: left;
+    font-size: 3.6em;
+    line-height: 0.78;
+    padding-right: 0.09em;
+    padding-top: 0.06em;
+    color: var(--color-teja);
+  }
+
+  /* Saltar al contenido: visible inmediatamente con teclado sin animar `top`. */
+  .rs-skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    padding: 0.65rem 1.1rem;
+    background-color: var(--color-primary);
+    color: var(--color-primary-ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: var(--radius-field);
+    box-shadow: var(--shadow-raised);
+    transform: translateY(-220%);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .rs-skip-link:focus,
+  .rs-skip-link:focus-visible {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* Etiqueta clara sobre fotografía: fondo papel, tinta oscura. */
+  .rs-chip-light {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border-radius: 999px;
+    background-color: rgb(247 243 233 / 0.94);
+    color: #242925;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    backdrop-filter: blur(4px);
+  }
+
+  /* Marco de fotografía editorial: papel, línea y sombra cálida. */
+  .rs-photo-frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-sheet);
+    border: 1px solid rgb(203 182 139 / 0.8);
+    background-color: var(--color-toquilla);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .rs-photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Número de sección editorial. */
+  .rs-folio {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  /* Cabecera editorial de páginas interiores. */
+  .rs-masthead {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1.4rem, 4vw, 2.6rem);
+    border: 1px solid rgb(203 182 139 / 0.7);
+    border-radius: var(--radius-sheet);
+    background-color: var(--color-crema);
+    background-image:
+      radial-gradient(80% 120% at 100% 0%, rgb(121 188 226 / 0.22), transparent 58%),
+      radial-gradient(60% 90% at 0% 100%, rgb(203 182 139 / 0.28), transparent 62%);
+    box-shadow: var(--shadow-paper);
+  }
+
+  .rs-masthead::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: 0;
+    height: 5px;
+    background-image: linear-gradient(
+      90deg,
+      var(--color-eden) 0 34%,
+      var(--color-oro) 34% 42%,
+      var(--color-teja) 42% 50%,
+      var(--color-campina) 50% 100%
+    );
+  }
+
+  .rs-masthead::after {
+    content: '';
+    position: absolute;
+    right: -5rem;
+    top: -6rem;
+    width: 18rem;
+    height: 18rem;
+    border-radius: 999px;
+    border: 1px solid rgb(23 74 128 / 0.12);
+    box-shadow:
+      inset 0 0 0 2.2rem rgb(214 173 84 / 0.06),
+      inset 0 0 0 4.4rem rgb(23 74 128 / 0.04);
+    pointer-events: none;
+  }
+
+  .rs-page-title {
+    font-family: var(--font-display);
+    font-size: clamp(2.15rem, 1.35rem + 3.4vw, min(3.6rem, 9vw));
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--color-primary);
+    font-variation-settings: 'SOFT' 30, 'WONK' 1;
+    overflow-wrap: break-word;
+  }
+
+  /* ── Secciones de revista ───────────────────────────────────────────── */
+
+  /* Cabecera de sección: filete inferior, folio a la derecha. */
+  .rs-section-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .rs-section-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.1rem + 2.7vw, 3.15rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--color-primary);
+    font-variation-settings: 'SOFT' 32, 'WONK' 1;
+    text-wrap: balance;
+  }
+
+  /* Portada de ficha destacada: foto grande y texto de apertura. */
+  .rs-feature-story {
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-sheet);
+    background-color: var(--color-surface);
+    box-shadow: var(--shadow-paper);
+  }
+
+  @media (min-width: 900px) {
+    .rs-feature-story {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+  }
+}

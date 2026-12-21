@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /perfil
+Disallow: /pedidos
+
+Sitemap: https://ruta-shilica.app/sitemap.xml

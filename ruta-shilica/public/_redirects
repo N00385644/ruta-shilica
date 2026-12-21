@@ -1,0 +1,11 @@
+# Cloudflare Pages: fallback SPA para rutas profundas.
+/explorar   /index.html  200
+/lugares/*  /index.html  200
+/mapa       /index.html  200
+/cultura    /index.html  200
+/negocios   /index.html  200
+/guia       /index.html  200
+/pedidos    /index.html  200
+/perfil     /index.html  200
+/admin      /index.html  200
+/*          /index.html  200

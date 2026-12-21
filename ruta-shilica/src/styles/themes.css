@@ -1,0 +1,99 @@
+/*
+ * Temas estacionales · Ruta Shilica
+ * Regla del plan: un tema solo sobrescribe tokens visuales. La estructura,
+ * la navegación, el contraste y las acciones no cambian nunca.
+ * `data-theme` se resuelve en <html> según la festividad activa.
+ * El acento es decorativo: no debe usarse como color de texto pequeño.
+ */
+
+[data-theme='clasico'] {
+  --color-primary: #174a80;
+  --color-accent: #a65336;
+  --color-on-accent: #ffffff;
+  --color-cielo: #79bce2;
+  --color-bg: #e2f0fb;
+}
+
+[data-theme='carnaval'] {
+  --color-primary: #185da5;
+  --color-accent: #c84057;
+  --color-on-accent: #ffffff;
+  --color-cielo: #f2b632;
+  --color-bg: #e2f0fb;
+}
+
+[data-theme='semana-santa'] {
+  --color-primary: #483653;
+  --color-accent: #957c9b;
+  --color-on-accent: #ffffff;
+  --color-cielo: #957c9b;
+  --color-bg: #e2f0fb;
+}
+
+[data-theme='virgen-del-carmen'] {
+  --color-primary: #102c53;
+  --color-accent: #d6ad54;
+  --color-on-accent: #242925;
+  --color-cielo: #79bce2;
+  --color-bg: #e2f0fb;
+}
+
+[data-theme='corpus-christi'] {
+  --color-primary: #3d6548;
+  --color-accent: #d6ad54;
+  --color-on-accent: #242925;
+  --color-cielo: #79bce2;
+  --color-bg: #e2f0fb;
+}
+
+[data-theme='fiestas-patrias'] {
+  --color-primary: #a52232;
+  --color-accent: #ffffff; /* se usa sobre primary, no sobre el fondo claro */
+  --color-on-accent: #a52232;
+  --color-cielo: #ffffff;
+  --color-bg: #e2f0fb;
+}
+
+[data-theme='navidad'] {
+  --color-primary: #244a38;
+  --color-accent: #d6ad54;
+  --color-on-accent: #242925;
+  --color-cielo: #8d3830;
+  --color-bg: #e2f0fb;
+}
+
+/* --- Patrones propios de la marca --- */
+
+/* Trama de toquilla: tejido sutil, nunca protagonista. */
+.rs-pattern-toquilla {
+  background-image:
+    repeating-linear-gradient(45deg, rgb(203 182 139 / 0.16) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(-45deg, rgb(203 182 139 / 0.1) 0 2px, transparent 2px 7px);
+}
+
+/* Curvas topográficas: montañas y caminos. */
+.rs-pattern-topo {
+  background-image:
+    repeating-radial-gradient(
+      circle at 18% 22%,
+      rgb(23 74 128 / 0.07) 0 1px,
+      transparent 1px 26px
+    ),
+    repeating-radial-gradient(
+      circle at 82% 78%,
+      rgb(23 74 128 / 0.05) 0 1px,
+      transparent 1px 34px
+    );
+}
+
+/* Arcos y cúpulas: guiño a la iglesia matriz. */
+.rs-pattern-arcos {
+  background-image: radial-gradient(
+    circle at 50% 100%,
+    transparent 0 58%,
+    rgb(203 182 139 / 0.22) 58% 59.5%,
+    transparent 59.5% 100%
+  );
+  background-size: 88px 44px;
+  background-repeat: repeat-x;
+}

@@ -1,0 +1,226 @@
+@layer components {
+  .rs-mirador {
+    position: absolute;
+    inset: 0;
+    --mirador-x: 50%;
+    --mirador-y: 50%;
+  }
+
+  .rs-mirador-viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    container-type: size;
+  }
+
+  .rs-mirador-art {
+    position: absolute;
+    left: var(--mirador-x);
+    top: var(--mirador-y);
+    width: max(100cqw, 177.45cqh);
+    aspect-ratio: 900 / 507;
+    translate: calc(0% - var(--mirador-x)) calc(0% - var(--mirador-y));
+  }
+
+  .rs-mirador-art picture,
+  .rs-mirador-art img,
+  .rs-mirador-layers {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .rs-mirador-layers {
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .rs-mirador--cover {
+    --mirador-y: 56%;
+  }
+
+  .rs-mirador--card {
+    --mirador-x: 84%;
+  }
+
+  .rs-mirador--detail {
+    --mirador-x: 86%;
+  }
+
+  .rs-mirador--atlas .rs-mirador-art {
+    width: 83%;
+  }
+
+  .rs-mirador--atlas picture {
+    overflow: hidden;
+    border-radius: 0.85rem;
+    box-shadow: var(--shadow-raised);
+    transition: opacity 280ms var(--ease-out-soft);
+  }
+
+  .rs-mirador-weather {
+    opacity: 0.88;
+  }
+
+  .rs-mirador-planes {
+    opacity: 0;
+    transition: opacity 280ms var(--ease-out-soft);
+  }
+
+  .rs-mirador-plane {
+    transition: transform 460ms var(--ease-out-soft);
+  }
+
+  .rs-mirador--atlas[data-expanded='true'] picture,
+  .rs-mirador--atlas[data-expanded='true'] .rs-mirador-weather {
+    opacity: 0;
+  }
+
+  .rs-mirador--atlas[data-expanded='true'] .rs-mirador-planes {
+    opacity: 1;
+  }
+
+  .rs-mirador--atlas[data-expanded='true'] .rs-mirador-plane-sky {
+    transform: translate(-32px, -71px) rotate(-5deg);
+  }
+
+  .rs-mirador--atlas[data-expanded='true'] .rs-mirador-plane-valley {
+    transform: translate(-39px, 38px) rotate(-2deg);
+    filter: drop-shadow(0 8px 10px rgb(0 0 0 / 0.35));
+  }
+
+  .rs-mirador--atlas[data-expanded='true'] .rs-mirador-plane-foreground {
+    transform: translate(54px, 26px) scale(1.07);
+    transform-origin: 80% 75%;
+    filter: drop-shadow(-7px 5px 11px rgb(0 0 0 / 0.5));
+  }
+
+  .rs-mirador-sky-outline {
+    fill: none;
+    stroke: rgb(255 247 231 / 0.48);
+    stroke-width: 2px;
+  }
+
+  .rs-mirador-cloud {
+    transform-box: view-box;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .rs-mirador[data-clouds='true'] .rs-mirador-cloud {
+      animation: rs-cloud-drift 13s linear infinite paused;
+    }
+
+    .rs-mirador[data-clouds='true'] .rs-mirador-cloud-follow {
+      animation-delay: -6.5s;
+    }
+
+    .rs-mirador[data-running='true'] .rs-mirador-cloud {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes rs-cloud-drift {
+    0% { transform: translate(-11%, -1%); opacity: 0; }
+    30% { opacity: 1; }
+    62% { opacity: 1; }
+    95%, 100% { transform: translate(11%, 1%); opacity: 0; }
+  }
+
+  .rs-mirador-toggle {
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    inset-block-start: 0.9rem;
+    inset-inline-end: 0.9rem;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgb(255 247 231 / 0.64);
+    border-radius: 50%;
+    background: rgb(8 31 45 / 0.92);
+    color: var(--color-brand-ivory);
+    cursor: pointer;
+  }
+
+  .rs-mirador-toggle:hover {
+    background: var(--color-brand-ink);
+  }
+
+  .rs-mirador--cover .rs-mirador-toggle {
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+  }
+
+  .rs-mirador--atlas .rs-mirador-toggle,
+  .rs-mirador--card .rs-mirador-toggle {
+    inset-block-start: auto;
+    inset-block-end: 0.75rem;
+  }
+
+  .rs-mirador--card .rs-mirador-toggle {
+    inset-block-end: 2.55rem;
+  }
+
+  .rs-atlas-layer-key {
+    position: absolute;
+    left: 0.8rem;
+    bottom: 0.85rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 0.65rem;
+    max-width: calc(100% - 5rem);
+    padding: 0.4rem 0.65rem;
+    margin: 0;
+    list-style: none;
+    border-radius: 0.6rem;
+    background: var(--color-brand-night);
+    color: var(--color-brand-ivory);
+    font-size: 0.77rem;
+    line-height: 1.15;
+  }
+
+  .rs-atlas-layer-key li {
+    display: flex;
+    align-items: center;
+    gap: 0.32rem;
+  }
+
+  .rs-atlas-layer-key li::before {
+    display: block;
+    content: '';
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--color-cielo);
+  }
+
+  .rs-atlas-layer-key li:nth-child(2)::before {
+    background: #a6bc88;
+  }
+
+  .rs-atlas-layer-key li:nth-child(3)::before {
+    background: var(--color-brand-gold);
+  }
+
+  @media (max-width: 767px) {
+    .rs-mirador--cover {
+      --mirador-x: 100%;
+      --mirador-y: 50%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rs-mirador-toggle,
+    .rs-mirador-weather {
+      display: none;
+    }
+  }
+
+  .rs-mirador[data-clouds='false'] .rs-mirador-plane,
+  .rs-mirador--atlas[data-clouds='false'] picture {
+    transition: none;
+  }
+}

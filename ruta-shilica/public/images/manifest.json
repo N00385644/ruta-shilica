@@ -1,0 +1,189 @@
+﻿[
+    {
+        "slug":  "catedral",
+        "file":  "images/catedral.jpg",
+        "title":  "Catedral celendin.jpg",
+        "author":  "Mrdoctorwil",
+        "license":  "CC BY-SA 3.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Catedral_celendin.jpg",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "panoramica",
+        "file":  "images/panoramica.jpg",
+        "title":  "Celendínpanoramica.jpg",
+        "author":  "forte_j20",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADnpanoramica.jpg",
+        "width":  1920,
+        "height":  1279
+    },
+    {
+        "slug":  "celendin",
+        "file":  "images/celendin.jpg",
+        "title":  "Celendín.jpg",
+        "author":  "Forte_j20",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn.jpg",
+        "width":  1920,
+        "height":  1437
+    },
+    {
+        "slug":  "unsplash-celendin",
+        "file":  "images/unsplash-celendin.jpg",
+        "title":  "Celendín, Peru (Unsplash).jpg",
+        "author":  "Alvaro Araujo Alcalde alvaroaraujo",
+        "license":  "CC0",
+        "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn,_Peru_(Unsplash).jpg",
+        "width":  1920,
+        "height":  1280
+    },
+    {
+        "slug":  "banner-celendin",
+        "file":  "images/banner-celendin.jpg",
+        "title":  "Celendín, Peru banner.jpg",
+        "author":  "Alvaro Araujo Alcalde alvaroaraujo",
+        "license":  "CC0",
+        "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn,_Peru_banner.jpg",
+        "width":  1920,
+        "height":  275
+    },
+    {
+        "slug":  "plaza-1",
+        "file":  "images/plaza-1.jpg",
+        "title":  "Celendín Plaza1.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_Plaza1.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "plaza-2",
+        "file":  "images/plaza-2.jpg",
+        "title":  "Celendín Plaza2.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_Plaza2.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "plaza-3",
+        "file":  "images/plaza-3.jpg",
+        "title":  "Celendín Plaza3.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_Plaza3.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "plaza-iglesia",
+        "file":  "images/plaza-iglesia.jpg",
+        "title":  "CelendínPlaza4 Iglesia.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADnPlaza4_Iglesia.JPG",
+        "width":  1920,
+        "height":  2560
+    },
+    {
+        "slug":  "calle",
+        "file":  "images/calle.jpg",
+        "title":  "Celendín Calle.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_Calle.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "casa",
+        "file":  "images/casa.jpg",
+        "title":  "Celendín Casa.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_Casa.JPG",
+        "width":  1920,
+        "height":  2560
+    },
+    {
+        "slug":  "municipalidad",
+        "file":  "images/municipalidad.jpg",
+        "title":  "Celendín municipalidad.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_municipalidad.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "biblioteca",
+        "file":  "images/biblioteca.jpg",
+        "title":  "Celendín bibliotecaMunicipal.JPG",
+        "author":  "Catatine",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_bibliotecaMunicipal.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "ayuntamiento",
+        "file":  "images/ayuntamiento.jpg",
+        "title":  "Rathaus am Plaza de Armas in Celendín.JPG",
+        "author":  "Ctebert",
+        "license":  "CC BY-SA 3.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/3.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Rathaus_am_Plaza_de_Armas_in_Celend%C3%ADn.JPG",
+        "width":  1920,
+        "height":  1440
+    },
+    {
+        "slug":  "cristo-redentor",
+        "file":  "images/cristo-redentor.jpg",
+        "title":  "Cristo Redentor - Celendin.jpg",
+        "author":  "E3097",
+        "license":  "CC BY-SA 4.0",
+        "licenseUrl":  "https://creativecommons.org/licenses/by-sa/4.0",
+        "source":  "https://commons.wikimedia.org/wiki/File:Cristo_Redentor_-_Celendin.jpg",
+        "width":  1920,
+        "height":  1082
+    },
+    {
+        "slug":  "plaza-1998",
+        "file":  "images/plaza-1998.jpg",
+        "title":  "Celendín 1998 Plaza Mayor e Iglesia.jpg",
+        "author":  "Flechav",
+        "license":  "CC0",
+        "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source":  "https://commons.wikimedia.org/wiki/File:Celend%C3%ADn_1998_Plaza_Mayor_e_Iglesia.jpg",
+        "width":  1920,
+        "height":  1438
+    },
+    {
+        "slug":  "great-grass",
+        "file":  "images/great-grass.jpg",
+        "title":  "Great Grass (Unsplash).jpg",
+        "author":  "Luis Ángel Cardoza Rojas heaven_angel",
+        "license":  "CC0",
+        "licenseUrl":  "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source":  "https://commons.wikimedia.org/wiki/File:Great_Grass_(Unsplash).jpg",
+        "width":  1920,
+        "height":  1280
+    }
+]
