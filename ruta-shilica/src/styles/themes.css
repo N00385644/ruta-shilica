@@ -11,7 +11,7 @@
   --color-accent: #a65336;
   --color-on-accent: #ffffff;
   --color-cielo: #79bce2;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 [data-theme='carnaval'] {
@@ -19,7 +19,7 @@
   --color-accent: #c84057;
   --color-on-accent: #ffffff;
   --color-cielo: #f2b632;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 [data-theme='semana-santa'] {
@@ -27,7 +27,7 @@
   --color-accent: #957c9b;
   --color-on-accent: #ffffff;
   --color-cielo: #957c9b;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 [data-theme='virgen-del-carmen'] {
@@ -35,7 +35,7 @@
   --color-accent: #d6ad54;
   --color-on-accent: #242925;
   --color-cielo: #79bce2;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 [data-theme='corpus-christi'] {
@@ -43,7 +43,7 @@
   --color-accent: #d6ad54;
   --color-on-accent: #242925;
   --color-cielo: #79bce2;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 [data-theme='fiestas-patrias'] {
@@ -51,7 +51,7 @@
   --color-accent: #ffffff; /* se usa sobre primary, no sobre el fondo claro */
   --color-on-accent: #a52232;
   --color-cielo: #ffffff;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 [data-theme='navidad'] {
@@ -59,7 +59,7 @@
   --color-accent: #d6ad54;
   --color-on-accent: #242925;
   --color-cielo: #8d3830;
-  --color-bg: #e2f0fb;
+  --color-bg: #edf2fd;
 }
 
 /* --- Patrones propios de la marca --- */

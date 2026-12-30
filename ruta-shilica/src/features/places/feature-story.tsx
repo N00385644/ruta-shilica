@@ -49,10 +49,16 @@ export function FeatureStory({ place, categories, districts, index = '01' }: Fea
             {districtName(place.districtSlug, districts)}
           </p>
           {photo ? (
-            <PhotoCredit photo={photo} className="justify-end text-right" />
+            photo.kind === 'ia' || !photo.documental ? (
+              <span className="rounded-full bg-toquilla/90 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#4b3f24]">
+                Vista referencial
+              </span>
+            ) : (
+              <PhotoCredit photo={photo} className="justify-end text-right" />
+            )
           ) : (
             <span className="rounded-full bg-toquilla/90 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#4b3f24]">
-              Ilustración
+              Vista referencial
             </span>
           )}
         </div>

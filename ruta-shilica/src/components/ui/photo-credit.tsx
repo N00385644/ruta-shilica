@@ -8,10 +8,40 @@ interface PhotoCreditProps {
 }
 
 /**
- * Crédito visible de una fotografía. La licencia CC BY-SA exige autor,
- * licencia y enlace; se muestra junto a la imagen y no solo en metadatos.
+ * Crédito visible de una fotografía o etiqueta honesta de ilustración.
+ * Las licencias CC BY-SA exigen autor, licencia y enlace; las ilustraciones
+ * conceptuales generadas por IA o tomas con autoría por confirmar se declaran
+ * explícitamente y nunca fingen ser fotografía documental verificada.
  */
 export function PhotoCredit({ photo, tone = 'dark', className }: PhotoCreditProps) {
+  if (photo.kind === 'ia' || !photo.documental) {
+    return (
+      <p
+        className={cx(
+          'm-0 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.72rem] leading-tight',
+          tone === 'dark' ? 'text-toquilla/90' : 'text-muted',
+          className,
+        )}
+      >
+        <span>Vista referencial</span>
+      </p>
+    )
+  }
+
+  if (!photo.sourceUrl || !photo.licenseUrl) {
+    return (
+      <p
+        className={cx(
+          'm-0 flex flex-wrap items-center gap-x-1 gap-y-0.5 text-[0.72rem] leading-tight',
+          tone === 'dark' ? 'text-toquilla/90' : 'text-muted',
+          className,
+        )}
+      >
+        <span>{photo.author}</span>
+      </p>
+    )
+  }
+
   return (
     <p
       className={cx(

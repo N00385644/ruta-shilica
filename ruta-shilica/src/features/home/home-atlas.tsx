@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 
 import { AtmosphericShader } from '@/components/ui/atmospheric-shader'
 import { MiradorPhoto } from '@/components/ui/mirador-photo'
+import { ParticleTitle } from '@/components/ui/particle-title'
 import { PhotoCredit } from '@/components/ui/photo-credit'
 import { PHOTOS } from '@/lib/photos'
 
@@ -57,7 +58,11 @@ export function HomeAtlas() {
       <div className="rs-container rs-atlas-inner">
         <div className="rs-atlas-copy">
           <p className="rs-atlas-kicker">Atlas visual de Ruta Shilica</p>
-          <h2 id="titulo-atlas" className="rs-home-title">Celendín en capas</h2>
+          <h2 id="titulo-atlas" className="rs-home-title">
+            <ParticleTitle tone="light" density="section">
+              Celendín en capas
+            </ParticleTitle>
+          </h2>
           <p>Elige una vista para recorrer sus paisajes, su patrimonio y la vida de sus calles.</p>
           <div role="group" aria-label="Vistas de Celendín" className="rs-atlas-choices">
             {SCENES.map(({ label, icon: Icon }, index) => (

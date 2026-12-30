@@ -66,7 +66,7 @@ export function Footer() {
               <span aria-hidden="true" className="text-lg text-brand-gold-light group-open:rotate-45">+</span>
               Créditos de fotografía y licencias
             </summary>
-            <ul className="m-0 grid list-none gap-2 pb-4 text-xs text-brand-mist sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="m-0 grid list-none gap-2 pb-3 text-xs text-brand-mist sm:grid-cols-2 lg:grid-cols-3">
               {PHOTO_CREDITS.map((photo) => (
                 <li key={photo.slug} className="flex flex-wrap items-center gap-1">
                   <span className="font-semibold">{photo.author}</span>
@@ -91,6 +91,9 @@ export function Footer() {
                 </li>
               ))}
             </ul>
+            <p className="m-0 pb-4 text-xs text-brand-mist/85">
+              Las vistas referenciales y archivos locales de prototipo acompañan la ficha mientras se completan las tomas verificadas en campo.
+            </p>
           </details>
         </div>
       </div>

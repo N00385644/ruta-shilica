@@ -55,6 +55,11 @@ export function PlaceGallery({
               <div className="flex flex-col gap-1">
                 <p className="m-0 font-semibold text-brand-blue">{photo.caption}</p>
                 <PhotoCredit photo={photo} tone="light" />
+                {!photo.documental && (
+                  <p className="m-0 text-xs text-muted">
+                    Vista referencial del atractivo; consulta los enlaces de abajo para ver fotografías documentales verificadas en campo.
+                  </p>
+                )}
               </div>
               {photos.length > 1 && (
                 <div className="flex items-center gap-2">

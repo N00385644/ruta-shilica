@@ -19,12 +19,14 @@ import { Link, useNavigate } from 'react-router'
 
 import { AtmosphericShader } from '@/components/ui/atmospheric-shader'
 import { HeroTimelapse } from '@/components/ui/hero-timelapse'
+import { ParticleTitle } from '@/components/ui/particle-title'
 import { LoadingAnnouncement, Skeleton } from '@/components/ui/skeleton'
 import { RutaStory } from '@/features/home/ruta-story'
 import { FeatureStory } from '@/features/places/feature-story'
 import { PlaceCard } from '@/features/places/place-card'
 import { content } from '@/lib/content'
 import { useCategories, useDistricts, useFestivities, usePlaces } from '@/lib/hooks/use-content'
+import { photoForFestivity } from '@/lib/photos'
 
 const SECTIONS = [
   { to: '/explorar', title: 'Destinos', text: 'Paisajes, miradores y patrimonio', icon: Compass },
@@ -91,7 +93,9 @@ export function HomePage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             >
-              El cielo azul<br />del Edén.
+              <ParticleTitle tone="light" density="hero">
+                El cielo azul<br />del Edén.
+              </ParticleTitle>
             </motion.span>
           </h1>
           <motion.p
@@ -237,7 +241,11 @@ export function HomePage() {
         <div className="rs-container rs-home-calendar-inner">
           <div>
             <CalendarDays aria-hidden="true" className="mb-4 size-7 text-oro" />
-            <h2 id="calendario" className="rs-home-title">Fiestas y temporadas</h2>
+            <h2 id="calendario" className="rs-home-title">
+              <ParticleTitle tone="light" density="section">
+                Fiestas y temporadas
+              </ParticleTitle>
+            </h2>
             <p>Las celebraciones que marcan el año en Celendín.</p>
             <Link to="/cultura" className="rs-home-textlink">
               Ver el calendario <ArrowRight aria-hidden="true" className="size-5" />
@@ -251,12 +259,30 @@ export function HomePage() {
             <p>Aún no hay festividades disponibles.</p>
           ) : (
             <ul className="rs-home-calendar-list">
-              {upcoming.map((festivity) => (
-                <li key={festivity.id}>
-                  <h3>{festivity.title}</h3>
-                  <p>{festivity.dateNote}</p>
-                </li>
-              ))}
+              {upcoming.map((festivity) => {
+                const photo = photoForFestivity(festivity.slug)
+                return (
+                  <li key={festivity.id} className="flex items-center gap-4">
+                    {photo ? (
+                      <div className="aspect-[16/10] w-24 shrink-0 overflow-hidden rounded-lg border border-white/20 bg-brand-night sm:w-28">
+                        <img
+                          src={photo.src}
+                          alt={photo.alt}
+                          width={photo.width}
+                          height={photo.height}
+                          loading="lazy"
+                          decoding="async"
+                          className="block size-full object-cover"
+                        />
+                      </div>
+                    ) : null}
+                    <div className="min-w-0">
+                      <h3>{festivity.title}</h3>
+                      <p>{festivity.dateNote}</p>
+                    </div>
+                  </li>
+                )
+              })}
             </ul>
           )}
         </div>

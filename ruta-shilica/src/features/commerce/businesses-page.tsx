@@ -5,10 +5,11 @@ import { DemoNotice } from '@/components/ui/demo-notice'
 import { DocumentaryPhotoCard } from '@/components/ui/documentary-photo-card'
 import { EmptyState } from '@/components/ui/empty-state'
 import { PageHeader } from '@/components/ui/page-header'
+import { PhotoCredit } from '@/components/ui/photo-credit'
 import { content } from '@/lib/content'
 import { useBusinesses } from '@/lib/hooks/use-content'
 import { BUSINESS_STATUS_LABELS } from '@/lib/labels'
-import { PHOTOS } from '@/lib/photos'
+import { PHOTOS, photoForBusiness } from '@/lib/photos'
 
 const STEPS = [
   {
@@ -70,44 +71,70 @@ export function BusinessesPage() {
         />
       ) : (
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
-          {rows.map((business) => (
-            <li key={business.id} className="rs-card flex flex-col gap-3 p-5">
-              <div className="flex flex-wrap items-center gap-2">
-                <Badge tone={business.verified ? 'success' : 'warning'}>
-                  {business.verified ? (
-                    <>
-                      <BadgeCheck aria-hidden="true" className="size-3.5" />
-                      Verificado
-                    </>
-                  ) : (
-                    'Registro demo'
-                  )}
-                </Badge>
-                <Badge tone="neutral">{BUSINESS_STATUS_LABELS[business.status]}</Badge>
-              </div>
+          {rows.map((business) => {
+            const photo = photoForBusiness(business.slug)
+            return (
+              <li key={business.id} className="rs-card flex flex-col overflow-hidden">
+                {photo ? (
+                  <div className="relative aspect-[16/10] overflow-hidden bg-brand-night">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="block size-full object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081f2d]/80 via-transparent to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-end p-3">
+                      <PhotoCredit photo={photo} tone="dark" className="justify-end text-right" />
+                    </div>
+                  </div>
+                ) : null}
 
-              <h2 className="m-0 text-xl">{business.name}</h2>
-              <p className="m-0 text-sm text-muted">{business.description}</p>
+                <div className="flex flex-1 flex-col gap-3 p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={business.verified ? 'success' : 'warning'}>
+                      {business.verified ? (
+                        <>
+                          <BadgeCheck aria-hidden="true" className="size-3.5" />
+                          Verificado
+                        </>
+                      ) : (
+                        'Registro demo'
+                      )}
+                    </Badge>
+                    <Badge tone="neutral">{BUSINESS_STATUS_LABELS[business.status]}</Badge>
+                  </div>
 
-              <dl className="m-0 grid gap-2 text-sm">
-                <div className="flex items-center gap-2">
-                  <dt className="sr-only">Dirección</dt>
-                  <MapPin aria-hidden="true" className="size-4 text-primary" />
-                  <dd className="m-0">{business.address ?? 'Dirección sin verificar'}</dd>
+                  <h2 className="m-0 text-xl">{business.name}</h2>
+                  <p className="m-0 text-sm text-muted">{business.description}</p>
+
+                  <dl className="m-0 grid gap-2 text-sm">
+                    <div className="flex items-center gap-2">
+                      <dt className="sr-only">Dirección</dt>
+                      <MapPin aria-hidden="true" className="size-4 text-primary" />
+                      <dd className="m-0">{business.address ?? 'Dirección sin verificar'}</dd>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <dt className="sr-only">Horario</dt>
+                      <Clock aria-hidden="true" className="size-4 text-primary" />
+                      <dd className="m-0">{business.hours ?? 'Horario sin verificar'}</dd>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <dt className="sr-only">Teléfono</dt>
+                      <Phone aria-hidden="true" className="size-4 text-primary" />
+                      <dd className="m-0">{business.phone ?? 'Teléfono sin verificar'}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <div className="flex items-center gap-2">
-                  <dt className="sr-only">Horario</dt>
-                  <Clock aria-hidden="true" className="size-4 text-primary" />
-                  <dd className="m-0">{business.hours ?? 'Horario sin verificar'}</dd>
-                </div>
-                <div className="flex items-center gap-2">
-                  <dt className="sr-only">Teléfono</dt>
-                  <Phone aria-hidden="true" className="size-4 text-primary" />
-                  <dd className="m-0">{business.phone ?? 'Teléfono sin verificar'}</dd>
-                </div>
-              </dl>
-            </li>
-          ))}
+              </li>
+            )
+          })}
         </ul>
       )}
 

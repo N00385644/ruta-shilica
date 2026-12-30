@@ -1,0 +1,69 @@
+/*
+ * Efecto de partículas interactivas en títulos destacados · Ruta Shilica
+ * El texto DOM permanece real, seleccionable y accesible; el canvas superpuesto
+ * es puramente decorativo (`aria-hidden`) y responde al movimiento del puntero.
+ */
+
+@layer components {
+  .rs-particle-title {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    cursor: default;
+  }
+
+  .rs-particle-title-text {
+    position: relative;
+    z-index: 1;
+    display: inline-block;
+    transition: opacity 220ms var(--ease-out-soft);
+  }
+
+  .rs-particle-title[data-active='true'] .rs-particle-title-text {
+    -webkit-mask-image: radial-gradient(
+      circle var(--p-radius, 128px) at var(--px, 50%) var(--py, 50%),
+      rgb(0 0 0 / 0.04) 0%,
+      rgb(0 0 0 / 0.16) 32%,
+      rgb(0 0 0 / 0.62) 64%,
+      #000 92%
+    );
+    mask-image: radial-gradient(
+      circle var(--p-radius, 128px) at var(--px, 50%) var(--py, 50%),
+      rgb(0 0 0 / 0.04) 0%,
+      rgb(0 0 0 / 0.16) 32%,
+      rgb(0 0 0 / 0.62) 64%,
+      #000 92%
+    );
+  }
+
+  .rs-particle-canvas {
+    position: absolute;
+    inset: -38px -44px;
+    z-index: 2;
+    width: calc(100% + 88px);
+    height: calc(100% + 76px);
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rs-particle-canvas {
+      display: none;
+    }
+
+    .rs-particle-title[data-active='true'] .rs-particle-title-text {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .rs-particle-canvas {
+      display: none;
+    }
+
+    .rs-particle-title[data-active='true'] .rs-particle-title-text {
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+  }
+}

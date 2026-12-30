@@ -6,11 +6,12 @@ import { Button } from '@/components/ui/button'
 import { DemoNotice } from '@/components/ui/demo-notice'
 import { DocumentaryPhotoCard } from '@/components/ui/documentary-photo-card'
 import { PageHeader } from '@/components/ui/page-header'
+import { PhotoCredit } from '@/components/ui/photo-credit'
 import { SEASONAL_THEMES } from '@/data/demo-content'
 import { content } from '@/lib/content'
 import { formatDate } from '@/lib/format'
 import { useFestivities } from '@/lib/hooks/use-content'
-import { PHOTOS } from '@/lib/photos'
+import { PHOTOS, photoForFestivity } from '@/lib/photos'
 import type { SeasonThemeId } from '@/lib/types'
 
 const SWATCHES: Record<SeasonThemeId, readonly string[]> = {
@@ -83,43 +84,67 @@ export function CulturePage() {
         <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
           {rows.map((festivity) => {
             const hasDates = Boolean(festivity.startsAt && festivity.endsAt)
+            const photo = photoForFestivity(festivity.slug)
             return (
-              <li key={festivity.id} className="rs-card flex flex-col gap-3 p-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge tone={festivity.verified ? 'success' : 'warning'}>
-                    {festivity.verified ? 'Programa verificado' : 'Sin verificar'}
-                  </Badge>
-                  <Badge tone="neutral">{PRIORITY_LABEL[festivity.priority]}</Badge>
-                </div>
+              <li key={festivity.id} className="rs-card flex flex-col overflow-hidden">
+                {photo ? (
+                  <div className="relative aspect-[16/9] overflow-hidden bg-brand-night">
+                    <img
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={photo.width}
+                      height={photo.height}
+                      loading="lazy"
+                      decoding="async"
+                      className="block size-full object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#081f2d]/80 via-transparent to-transparent"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-end p-3">
+                      <PhotoCredit photo={photo} tone="dark" className="justify-end text-right" />
+                    </div>
+                  </div>
+                ) : null}
 
-                <h3 className="m-0 text-xl">{festivity.title}</h3>
-                <p className="m-0 text-sm text-muted">{festivity.description}</p>
+                <div className="flex flex-1 flex-col gap-3 p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge tone={festivity.verified ? 'success' : 'warning'}>
+                      {festivity.verified ? 'Programa verificado' : 'Sin verificar'}
+                    </Badge>
+                    <Badge tone="neutral">{PRIORITY_LABEL[festivity.priority]}</Badge>
+                  </div>
 
-                <p className="m-0 flex items-start gap-2 text-sm text-ink">
-                  <CalendarDays aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
-                  <span>
-                    {hasDates
-                      ? `${formatDate(festivity.startsAt)} – ${formatDate(festivity.endsAt)}`
-                      : festivity.dateNote}
-                  </span>
-                </p>
+                  <h3 className="m-0 text-xl">{festivity.title}</h3>
+                  <p className="m-0 text-sm text-muted">{festivity.description}</p>
 
-                {festivity.programUrl ? (
-                  <a
-                    href={festivity.programUrl}
-                    target="_blank"
-                    rel="noreferrer noopener"
-                    className="rs-link inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
-                  >
-                    Programa oficial
-                    <ExternalLink aria-hidden="true" className="size-4" />
-                  </a>
-                ) : (
-                  <p className="m-0 text-xs text-muted">
-                    Sin enlace oficial todavía. No se enlazan programas de años anteriores como si
-                    fueran vigentes.
+                  <p className="m-0 flex items-start gap-2 text-sm text-ink">
+                    <CalendarDays aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <span>
+                      {hasDates
+                        ? `${formatDate(festivity.startsAt)} – ${formatDate(festivity.endsAt)}`
+                        : festivity.dateNote}
+                    </span>
                   </p>
-                )}
+
+                  {festivity.programUrl ? (
+                    <a
+                      href={festivity.programUrl}
+                      target="_blank"
+                      rel="noreferrer noopener"
+                      className="rs-link inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-semibold"
+                    >
+                      Programa oficial
+                      <ExternalLink aria-hidden="true" className="size-4" />
+                    </a>
+                  ) : (
+                    <p className="m-0 text-xs text-muted">
+                      Sin enlace oficial todavía. No se enlazan programas de años anteriores como si
+                      fueran vigentes.
+                    </p>
+                  )}
+                </div>
               </li>
             )
           })}

@@ -2,9 +2,11 @@ import { Bot, FileCheck2, Lock, MessageCircleQuestion } from 'lucide-react'
 
 import { Badge } from '@/components/ui/badge'
 import { DemoNotice } from '@/components/ui/demo-notice'
+import { DocumentaryPhotoCard } from '@/components/ui/documentary-photo-card'
 import { PageHeader } from '@/components/ui/page-header'
 import { content } from '@/lib/content'
 import { useFaq } from '@/lib/hooks/use-content'
+import { PHOTOS } from '@/lib/photos'
 
 export function GuidePage() {
   const faq = useFaq()
@@ -20,6 +22,18 @@ export function GuidePage() {
       />
 
       <DemoNotice>{content.notice}</DemoNotice>
+
+      <section aria-label="Archivo y lectura local" className="grid items-center gap-6 md:grid-cols-[1.1fr_0.9fr]">
+        <DocumentaryPhotoCard photo={PHOTOS.biblioteca} imageClassName="aspect-[16/10]" />
+        <div className="rs-card flex flex-col gap-2 p-5 sm:p-6">
+          <p className="rs-eyebrow m-0">Fuentes antes que suposiciones</p>
+          <h2 className="m-0 text-xl sm:text-2xl">Información respaldada en terreno</h2>
+          <p className="m-0 text-sm leading-relaxed text-muted">
+            Cada respuesta de la Guía Shilica enlaza con su fuente documental o declara con claridad
+            lo que todavía falta confirmar en Celendín y sus distritos.
+          </p>
+        </div>
+      </section>
 
       <section aria-labelledby="preguntas" className="flex flex-col gap-4">
         <h2 id="preguntas" className="m-0 text-2xl sm:text-3xl">

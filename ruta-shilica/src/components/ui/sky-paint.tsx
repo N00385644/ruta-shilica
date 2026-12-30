@@ -15,12 +15,12 @@ type Rgb = readonly [number, number, number]
 
 // Multiply con blanco no deja marca: la paleta solo usa azules visibles.
 const PALETTE: readonly Rgb[] = [
-  [121, 188, 226], // cielo shilico
-  [168, 216, 242], // celeste claro
-  [23, 74, 128], // azul Edén
-  [74, 140, 199], // azul medio
-  [46, 100, 160], // azul profundo
-  [14, 47, 85], // noche andina
+  [77, 107, 254], // azul DeepSeek
+  [124, 152, 253], // azul periwinkle medio
+  [168, 190, 254], // bruma celeste-azul
+  [198, 213, 254], // niebla clara
+  [54, 84, 218], // índigo vivo
+  [36, 52, 94], // pizarra azulada
 ]
 
 const FADE_PER_FRAME = 0.008

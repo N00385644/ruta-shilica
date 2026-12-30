@@ -1,3 +1,6 @@
+import { DocumentaryPhotoCard } from '@/components/ui/documentary-photo-card'
+import { PHOTOS } from '@/lib/photos'
+
 const COPLAS = [
   {
     id: 'carnaval',
@@ -27,7 +30,8 @@ const COPLAS = [
 
 export function SelectedCarnivalCoplas() {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
+      <DocumentaryPhotoCard photo={PHOTOS.celendinNiebla} imageClassName="aspect-[16/9]" />
       <p className="rs-eyebrow m-0">Coplas cajamarquinas</p>
       <p className="m-0 text-sm text-muted">
         Versos tradicionales del carnaval cajamarquino reunidos para celebrar en comunidad.

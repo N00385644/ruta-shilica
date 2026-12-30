@@ -568,9 +568,9 @@
 .rs-home {
   background-color: transparent;
   background-image:
-    radial-gradient(52rem 34rem at 10% 27%, rgb(121 188 226 / 0.2), transparent 68%),
-    radial-gradient(44rem 32rem at 96% 51%, rgb(23 74 128 / 0.1), transparent 70%),
-    radial-gradient(42rem 30rem at 48% 88%, rgb(203 182 139 / 0.16), transparent 72%);
+    radial-gradient(52rem 34rem at 12% 28%, rgb(186 206 252 / 0.34), transparent 70%),
+    radial-gradient(46rem 34rem at 92% 48%, rgb(206 221 253 / 0.28), transparent 72%),
+    radial-gradient(48rem 28rem at 50% 90%, rgb(255 255 255 / 0.6), transparent 74%);
   background-repeat: no-repeat;
 }
 

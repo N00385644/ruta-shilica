@@ -46,10 +46,16 @@ export function PlaceCard({ place, categories, districts }: PlaceCardProps) {
             {districtName(place.districtSlug, districts)}
           </p>
           {photo ? (
-            <PhotoCredit photo={photo} className="justify-end text-right" />
+            photo.kind === 'ia' || !photo.documental ? (
+              <span className="rounded-full bg-toquilla/90 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#4b3f24]">
+                Vista referencial
+              </span>
+            ) : (
+              <PhotoCredit photo={photo} className="justify-end text-right" />
+            )
           ) : (
             <span className="rounded-full bg-toquilla/90 px-2 py-0.5 text-[0.625rem] font-bold uppercase tracking-[0.12em] text-[#4b3f24]">
-              Ilustración
+              Vista referencial
             </span>
           )}
         </div>
@@ -71,10 +77,10 @@ export function PlaceCard({ place, categories, districts }: PlaceCardProps) {
 
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
           <span className="flex items-center gap-1.5 text-sm font-semibold text-brand-blue">
-            {photo ? 'Ver el lugar y sus fotos' : 'Leer la ficha'}
+            {photo?.documental ? 'Ver el lugar y sus fotos' : 'Leer la ficha'}
             <ArrowUpRight aria-hidden="true" className="size-3.5" />
           </span>
-          {!photo && visual && (
+          {(!photo || !photo.documental) && visual && (
             <a
               href={visual.url}
               target="_blank"

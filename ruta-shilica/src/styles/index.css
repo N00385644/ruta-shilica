@@ -6,6 +6,7 @@
 @import './mirador.css';
 @import './coplero.css';
 @import './sky.css';
+@import './particles.css';
 
 @layer base {
   *,
@@ -321,12 +322,14 @@
     flex-direction: column;
     gap: 1.5rem;
     padding: clamp(1.4rem, 4vw, 2.6rem);
-    border: 1px solid rgb(203 182 139 / 0.7);
+    border: 1px solid rgb(212 224 248 / 0.85);
     border-radius: var(--radius-sheet);
-    background-color: var(--color-crema);
+    background-color: rgb(255 255 255 / 0.78);
     background-image:
-      radial-gradient(80% 120% at 100% 0%, rgb(121 188 226 / 0.22), transparent 58%),
-      radial-gradient(60% 90% at 0% 100%, rgb(203 182 139 / 0.28), transparent 62%);
+      radial-gradient(80% 120% at 100% 0%, rgb(186 208 253 / 0.34), transparent 58%),
+      radial-gradient(60% 90% at 0% 100%, rgb(214 226 254 / 0.32), transparent 62%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     box-shadow: var(--shadow-paper);
   }
 

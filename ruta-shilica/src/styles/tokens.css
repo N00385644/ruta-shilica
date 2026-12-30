@@ -36,10 +36,10 @@
   --color-primary-ink: #f7f3e9; /* texto sobre primary (8.4:1) */
   --color-accent: #a65336; /* SOLO decorativo: nunca texto pequeño */
   --color-on-accent: #ffffff; /* texto sobre accent */
-  --color-bg: #e2f0fb; /* Fondo editorial · celeste del cielo del Edén */
-  --color-surface: #fbfdff; /* Superficie fría, como nube */
-  --color-line: #cfe0ee;
-  --color-muted: #4c6172; /* 5.5:1 sobre #E2F0FB · 5.4:1 sobre el cielo más saturado (#D9EDFB) */
+  --color-bg: #edf2fd; /* Fondo editorial · atmósfera azul claro estilo DeepSeek */
+  --color-surface: #ffffff; /* Superficie blanca limpia */
+  --color-line: #dce4f5; /* Borde azulado sutil */
+  --color-muted: #4b5c7a; /* Contraste >= 5.8:1 sobre #edf2fd y #ffffff */
 
   /* --- Tipografía --- */
   --font-display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;

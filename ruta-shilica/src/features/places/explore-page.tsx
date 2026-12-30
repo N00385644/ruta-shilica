@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { DemoNotice } from '@/components/ui/demo-notice'
 import { DocumentaryPhotoCard } from '@/components/ui/documentary-photo-card'
 import { EmptyState } from '@/components/ui/empty-state'
+import { ParticleTitle } from '@/components/ui/particle-title'
 import { PlazaPhoto } from '@/components/ui/plaza-photo'
 import { PhotoCredit } from '@/components/ui/photo-credit'
 import { SearchField } from '@/components/ui/search-field'
@@ -60,7 +61,9 @@ export function ExplorePage() {
         <div className="relative z-10 flex flex-col justify-center px-6 py-8 text-toquilla sm:px-10 md:px-12 md:py-10">
           <p className="m-0 mb-2 font-semibold tracking-wide text-brand-gold-light">Guía de destinos</p>
           <h1 className="m-0 text-[clamp(2.3rem,5.4vw,4.9rem)] leading-[0.98] tracking-tight text-toquilla">
-            Explorar Celendín
+            <ParticleTitle tone="light" density="hero">
+              Explorar Celendín
+            </ParticleTitle>
           </h1>
           <p className="m-0 mt-3 max-w-[32ch] text-base text-toquilla/95 sm:text-lg">
             Busca por palabra clave, distrito o categoría en un solo paso.
@@ -236,8 +239,8 @@ export function ExplorePage() {
             Celendín en fotografías
           </h2>
           <p className="m-0 mt-2 max-w-2xl text-muted">
-            Imágenes documentales de la ciudad y la provincia. Las fichas sin una foto propia
-            conservan su ilustración de categoría.
+            Imágenes documentales de la ciudad y la provincia; los atractivos pendientes de toma
+            en campo incluyen vistas referenciales junto a enlaces externos verificados.
           </p>
         </div>
         <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:gap-4 lg:grid-cols-4">

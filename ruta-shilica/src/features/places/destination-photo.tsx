@@ -29,7 +29,11 @@ export function DestinationPhoto({
       height={photo.height}
       loading="lazy"
       decoding="async"
-      className={detail ? 'absolute inset-0 size-full object-contain' : 'absolute inset-0 size-full object-cover'}
+      className={
+        detail && photo.documental && photo.height > photo.width
+          ? 'absolute inset-0 size-full object-contain'
+          : 'absolute inset-0 size-full object-cover'
+      }
     />
   )
 }
